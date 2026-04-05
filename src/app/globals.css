@@ -3,21 +3,52 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafafa;
+  --foreground: #18181b;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #09090b;
+    --foreground: #fafafa;
   }
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+@layer components {
+  /**
+   * Cartão 3D da página inicial: perspetiva e sombras em camada (estático).
+   */
+  .home-3d-scene {
+    perspective: 1200px;
+    perspective-origin: 50% 20%;
+  }
+
+  .home-3d-card {
+    transform-style: preserve-3d;
+    transform: translateZ(0);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.05),
+      0 4px 12px rgb(0 0 0 / 0.08),
+      0 16px 32px rgb(0 0 0 / 0.1),
+      0 28px 56px rgb(0 0 0 / 0.08),
+      inset 0 1px 0 rgb(255 255 255 / 0.9);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .home-3d-card {
+      box-shadow:
+        0 1px 2px rgb(0 0 0 / 0.35),
+        0 6px 16px rgb(0 0 0 / 0.45),
+        0 20px 40px rgb(0 0 0 / 0.35),
+        inset 0 1px 0 rgb(255 255 255 / 0.06);
+    }
+  }
 }
 
 @layer utilities {

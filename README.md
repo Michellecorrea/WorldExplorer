@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WorldExplorer
 
-## Getting Started
+## Descrição do projeto
 
-First, run the development server:
+Portal de consulta de países desenvolvido com [Next.js 14](https://nextjs.org) (App Router) e TypeScript. A aplicação consome a API pública [REST Countries](https://restcountries.com) para pesquisar países pelo nome, listar nações por região, apresentar resultados na página inicial e exibir fichas detalhadas (incluindo rotas como `/pais/[nome]`).
+
+Funcionalidades principais: pesquisa por nome, exploração por região, cartões de país, barra de pesquisa reutilizável e página estática “Sobre”.
+
+## Configuração da variável de ambiente
+
+1. Na raiz do projeto, copie o ficheiro de exemplo:
+   ```bash
+   cp .env.example .env.local
+   ```
+   *(No Windows PowerShell pode usar `Copy-Item .env.example .env.local`.)*
+
+2. Edite `.env.local` e defina a URL **base** da API (sem barra no final), por exemplo:
+   ```env
+   NEXT_PUBLIC_API_URL=https://restcountries.com/v3.1
+   ```
+
+3. A aplicação **exige** `NEXT_PUBLIC_API_URL`; sem ela o arranque falha com mensagem a indicar que falta o ficheiro. O `.env.local` não deve ser commitado (está no `.gitignore`); o `.env.example` serve apenas de modelo.
+
+## Como rodar localmente
+
+Na raiz do repositório:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000) no navegador.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*(Certifique-se de que já criou o `.env.local` conforme a secção anterior.)*
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Outros scripts
 
-## Learn More
+| Comando         | Descrição                    |
+| --------------- | ---------------------------- |
+| `npm run build` | Compilação de produção       |
+| `npm run start` | Servidor de produção         |
+| `npm run lint`  | ESLint                       |
 
-To learn more about Next.js, take a look at the following resources:
+## Tecnologias
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Next.js 14 (App Router), React 18, TypeScript  
+- Tailwind CSS  
+- Tipografia [Inter](https://fonts.google.com/specimen/Inter) (Google Fonts), com `latin` e `latin-ext`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notas
 
-## Deploy on Vercel
+Interface em português. Nomes comuns dos países vêm da API em inglês; regiões e subregiões podem aparecer traduzidas quando existe correspondência no código.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Licença
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Projeto de exemplo; consulte as licenças das dependências nos respetivos repositórios.
